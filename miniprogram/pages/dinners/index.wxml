@@ -1,0 +1,13 @@
+<view class="container">
+  <view class="title">{{city}}的饭局</view>
+  <view class="card">
+    <view wx:for="{{times}}" wx:key="key" bindtap="onTimeTap" data-key="{{item.key}}" class="tag" style="{{timeFilter===item.key ? 'background:#FF6B4A;color:#fff;' : ''}}">{{item.label}}</view>
+    <view style="margin-top:16rpx;"><view wx:for="{{prices}}" wx:key="key" bindtap="onPriceTap" data-key="{{item.key}}" class="tag" style="{{priceFilter===item.key ? 'background:#FF6B4A;color:#fff;' : ''}}">{{item.label}}</view></view>
+  </view>
+  <view wx:for="{{dinners}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}" class="card">
+    <view style="font-weight:bold;">{{item.title}}</view>
+    <view class="muted">{{item.date}} {{item.weekday}} {{item.time}} · {{item.area}} · 已报名 {{item.joined}}/{{item.maxPeople}}</view>
+    <view style="margin-top:8rpx;"><text class="price">¥{{item.fee}}</text><text class="muted"> 报名费 · 人均约 ¥{{item.pricePerPerson}}</text></view>
+  </view>
+  <view wx:if="{{dinners.length===0}}" class="card muted">没有符合条件的场次。</view>
+</view>

@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="card"><view class="title">我的报名</view><view class="muted">报名后自动同步到这里，刷新也不会丢。</view></view>
+  <view wx:for="{{bookings}}" wx:key="id" class="card">
+    <view style="font-weight:bold;">{{item.title}}</view>
+    <view class="muted">{{item.date}} {{item.time}} · {{item.status==='matched' ? '已成局' : (item.status==='cancelled' ? '已取消' : '等待成局')}}</view>
+    <view wx:if="{{item.address}}" class="muted">餐厅：{{item.address}}</view>
+    <view style="margin-top:12rpx;"><button size="mini" bindtap="cancel" data-id="{{item.id}}" wx:if="{{item.status!=='cancelled'}}">取消报名</button><button size="mini" bindtap="review" data-id="{{item.id}}" wx:if="{{item.status==='matched'}}" style="margin-left:12rpx;">饭后评价</button></view>
+  </view>
+  <view wx:if="{{bookings.length===0}}" class="card muted">你还没有报名，先去开个盲盒吧。</view>
+  <view class="card"><view style="font-weight:bold;">已完成</view><view wx:for="{{done}}" wx:key="id" class="muted" style="margin-top:8rpx;">{{item.title}} · {{item.date}} · 已评价 {{item.stars}} 星</view></view>
+  <view class="card">
+    <view bindtap="toast" data-msg="问卷偏好已保存" style="padding:12rpx 0;">问卷偏好 ›</view>
+    <view bindtap="toast" data-msg="屏蔽熟人功能即将上线" style="padding:12rpx 0;">屏蔽熟人 ›</view>
+    <view bindtap="toast" data-msg="暂无可用优惠券" style="padding:12rpx 0;">优惠券 ›</view>
+    <view bindtap="toast" data-msg="客服微信：请在 README 中配置" style="padding:12rpx 0;">联系客服 ›</view>
+  </view>
+</view>

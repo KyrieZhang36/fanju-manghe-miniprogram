@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="card">
+    <view class="title">饭局盲盒</view>
+    <view class="muted">6 个陌生人，一桌好饭，不聊工作，只聊生活。</view>
+    <button bindtap="onCityTap" style="margin-top:20rpx;">📍 {{city}} ▾ 切换城市</button>
+  </view>
+  <view class="card">
+    <view wx:for="{{cats}}" wx:key="key" bindtap="onCatTap" data-cat="{{item.key}}" class="tag" style="{{cat===item.key ? 'background:#FF6B4A;color:#fff;' : ''}}">{{item.label}}</view>
+  </view>
+  <view wx:if="{{loading}}" class="muted">加载中…</view>
+  <view wx:for="{{dinners}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}" class="card">
+    <view class="title" style="font-size:32rpx;">{{item.title}}</view>
+    <view class="muted">{{item.date}} {{item.weekday}} {{item.time}} · {{item.city}}·{{item.area}}</view>
+    <view style="margin-top:12rpx;"><text class="tag">{{item.theme}}</text><text class="tag">{{item.genderPref==='women-only' ? '全女生桌' : '性别平衡桌'}}</text><text class="tag">已报名 {{item.joined}}/{{item.maxPeople}}</text></view>
+    <view style="margin-top:12rpx;"><text class="price">报名费 ¥{{item.fee}}</text><text class="muted"> · 人均约 ¥{{item.pricePerPerson}}，餐费现场 AA，未成局全退</text></view>
+  </view>
+  <view wx:if="{{!loading && dinners.length===0}}" class="card muted">这个城市暂无场次，换个城市看看。</view>
+  <view class="btn" bindtap="goBlindbox">开盲盒 · 随机匹配一桌</view>
+</view>

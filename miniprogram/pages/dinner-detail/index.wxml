@@ -1,0 +1,16 @@
+<view class="container" wx:if="{{dinner}}">
+  <view class="card">
+    <view class="title">{{dinner.title}}</view>
+    <view class="muted">{{dinner.date}} {{dinner.weekday}} {{dinner.time}} · {{dinner.city}}·{{dinner.area}}</view>
+    <view style="margin-top:12rpx;"><text class="tag">{{dinner.theme}}</text><text class="tag">{{dinner.genderPref==='women-only' ? '全女生桌' : '性别平衡桌'}}</text><text class="tag">已报名 {{dinner.joined}}/{{dinner.maxPeople}}</text></view>
+  </view>
+  <view class="card">
+    <view>报名费 <text class="price">¥{{dinner.fee}}</text></view>
+    <view class="muted">人均约 ¥{{dinner.pricePerPerson}}，餐费现场 AA</view>
+    <view class="muted">地址：{{dinner.addressMasked || '当天 12:00 揭晓'}}</view>
+    <view class="muted" wx:if="{{dinner.address}}">餐厅：{{dinner.address}}</view>
+    <view class="muted">未成局全退 · 保底 {{dinner.minPeople}} 人成局，最多 {{dinner.maxPeople}} 人</view>
+  </view>
+  <view class="btn" bindtap="signup">报名参加这一局</view>
+  <view class="btn-plain" bindtap="goBlindbox" style="margin-top:20rpx;">不挑场次，直接开盲盒</view>
+</view>

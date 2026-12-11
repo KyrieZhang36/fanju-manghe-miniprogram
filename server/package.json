@@ -1,0 +1,1 @@
+{"dependencies":{"cors":"^2.8.5","express":"^4.19.2"},"description":"饭局盲盒微信小程序服务端（Node.js + Express，JSON 文件存储，MVP）","engines":{"node":">=18"},"main":"src/index.js","name":"fanju-manghe-server","scripts":{"dev":"node src/index.js","start":"node src/index.js"},"version":"0.1.0"}

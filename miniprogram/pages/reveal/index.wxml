@@ -1,0 +1,1 @@
+<view class="container" wx:if="{{dinner}}"><view class="card"><view class="title">揭晓</view><view class="muted">{{dinner.date}} {{dinner.time}} · {{dinner.city}}·{{dinner.area}}</view><view style="margin-top:12rpx;">{{dinner.address ? '餐厅：' + dinner.address : '餐厅地址将于当天 12:00 揭晓'}}</view><view class="muted" wx:if="{{dinner.teammates}}">同桌：{{dinner.teammates}}</view></view></view>

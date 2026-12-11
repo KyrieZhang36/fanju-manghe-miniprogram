@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="card" style="text-align:center;">
+    <view style="font-size:120rpx;">{{shaking ? '🎁' : (revealed ? '✨' : '🎁')}}</view>
+    <view class="title">开盲盒</view>
+    <view class="muted">不告诉你是谁，不告诉你在哪家店，只告诉你：今晚会很有意思。</view>
+    <view wx:if="{{!profile}}" class="muted" style="margin-top:16rpx;">还没做问卷，匹配会不准。</view>
+    <view wx:if="{{profile}}" class="muted" style="margin-top:16rpx;">已按你的问卷偏好匹配：{{profile.mood}} · {{profile.style}}</view>
+  </view>
+  <view class="btn" bindtap="openBox" style="{{shaking ? 'opacity:.6;' : ''}}">{{shaking ? '正在摇晃盲盒…' : '开始匹配 · 开盲盒'}}</view>
+  <view class="btn-plain" bindtap="goQuestionnaire" style="margin-top:20rpx;">先做 3 道题问卷</view>
+  <view wx:if="{{revealed}}" class="card" style="margin-top:24rpx;">
+    <view class="title" style="font-size:32rpx;">{{revealed.title}}</view>
+    <view class="muted">{{revealed.date}} {{revealed.time}} · {{revealed.city}}·{{revealed.area}}</view>
+    <view style="margin-top:12rpx;">{{revealed.matched ? '已成局 ' + revealed.joined + '/' + revealed.maxPeople : '还在等同桌，当前 ' + revealed.joined + '/' + revealed.maxPeople}}</view>
+    <view class="muted" wx:if="{{revealed.teammates}}">同桌：{{revealed.teammates}}</view>
+    <view class="btn" bindtap="goMy" style="margin-top:20rpx;">去我的报名看看</view>
+  </view>
+</view>

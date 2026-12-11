@@ -1,0 +1,1 @@
+Component({ properties: { dinner: { type: Object, value: {} } }, methods: { tap() { this.triggerEvent('tap', { id: this.data.dinner.id }); } } });

@@ -1,0 +1,1 @@
+<view class="card" bindtap="tap"><view style="font-weight:bold;">{{dinner.title}}</view><view class="muted">{{dinner.date}} {{dinner.time}} · {{dinner.city}}·{{dinner.area}} · 已报名 {{dinner.joined}}/{{dinner.maxPeople}}</view><view style="margin-top:8rpx;"><text class="price">¥{{dinner.fee}}</text></view></view>
