@@ -10,8 +10,13 @@ const QUESTIONS = [
   { key: 'topic', title: 'Q3 最想聊什么？', single: false, options: ['工作与创业', '旅行见闻', '美食探店', '随便聊聊'] }
 ];
 Page({
-  data: { questions: QUESTIONS, step: 0, dinnerId: '', selected: {}, genderPref: 'balanced', ageRange: '25-35', budget: '100-200' },
-  onLoad(options) { this.setData({ dinnerId: options.dinnerId || '' }); },
+  data: { questions: QUESTIONS, step: 0, dinnerId: '', selected: {}, currentOptions: [], genderPref: 'balanced', ageRange: '25-35', budget: '100-200' },
+  onLoad(options) { this.setData({ dinnerId: options.dinnerId || '' }); this.refreshOptions(); },
+  refreshOptions() {
+    const q = QUESTIONS[this.data.step];
+    const arr = this.data.selected[q.key] || [];
+    this.setData({ currentOptions: q.options.map(function (v) { return { value: v, selected: arr.indexOf(v) >= 0 }; }) });
+  },
   toggle(e) {
     const q = QUESTIONS[this.data.step];
     const v = e.currentTarget.dataset.value;
@@ -25,12 +30,13 @@ Page({
       sel[q.key] = arr;
     }
     this.setData({ selected: sel });
+    this.refreshOptions();
   },
   next() {
     const q = QUESTIONS[this.data.step];
     const arr = this.data.selected[q.key] || [];
     if (!arr.length) { wx.showToast({ title: '这题先选一下', icon: 'none' }); return; }
-    if (this.data.step < QUESTIONS.length - 1) this.setData({ step: this.data.step + 1 });
+    if (this.data.step < QUESTIONS.length - 1) this.setData({ step: this.data.step + 1 }, function () { this.refreshOptions(); }.bind(this));
     else this.submit();
   },
   submit() {

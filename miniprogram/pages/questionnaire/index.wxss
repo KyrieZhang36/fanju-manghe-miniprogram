@@ -1,1 +1,4 @@
 /* questionnaire */
+.option { margin-top: 16rpx; margin-bottom: 0; padding: 20rpx; }
+.option.selected { border: 2rpx solid #FF6B4A; background: #FFF0EB; }
+.selected-text { color: #FF6B4A; font-weight: bold; }
